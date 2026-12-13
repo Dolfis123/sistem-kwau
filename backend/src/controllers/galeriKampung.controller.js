@@ -19,7 +19,7 @@ exports.create = async (req, res, next) => {
   try {
     if (!req.file) return fail(res, 'Foto wajib diupload.', 422);
     const url = await saveImage(req.file, 'kampung');
-    const item = await GaleriKampung.create({ judul: req.body.judul, urutan: req.body.urutan || 0, url_foto: url });
+    const item = await GaleriKampung.create({ judul: req.body.judul, judul_en: req.body.judul_en || null, urutan: req.body.urutan || 0, url_foto: url });
     return ok(res, item, 'Foto berhasil ditambahkan.', 201);
   } catch (err) { next(err); }
 };
@@ -29,6 +29,7 @@ exports.update = async (req, res, next) => {
     const item = await GaleriKampung.findByPk(req.params.id);
     if (!item) return fail(res, 'Data tidak ditemukan.', 404);
     const data = { judul: req.body.judul, urutan: req.body.urutan };
+    if (req.body.judul_en !== undefined) data.judul_en = req.body.judul_en || null; // versi Inggris
     if (req.file) { await deleteImage(item.url_foto); data.url_foto = await saveImage(req.file, 'kampung'); }
     await item.update(data);
     return ok(res, item, 'Foto berhasil diperbarui.');
