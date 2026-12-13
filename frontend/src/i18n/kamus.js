@@ -126,6 +126,13 @@ const id = {
       eyebrow: 'Kabar Terbaru',
       judul: 'Dari kampung untuk Anda',
     },
+    video: {
+      eyebrow: 'Video dari Hutan Kwau',
+      judul: 'Lihat langsung dari habitatnya',
+      teks: 'Rekaman pendek para penghuni hutan Arfak — diambil warga dan pemandu di sekitar kampung.',
+      putar: 'Putar video {judul}',
+      diYoutube: 'Tonton di YouTube',
+    },
     ajakan: {
       judul: 'Pernah berkunjung ke Kwau?',
       teks: 'Bagikan foto dan cerita Anda — jadilah bagian dari jejak yang membantu kampung ini terus menjaga hutannya.',
@@ -486,6 +493,13 @@ const en = {
     kabar: {
       eyebrow: 'Latest news',
       judul: 'From the village',
+    },
+    video: {
+      eyebrow: 'Videos from the Kwau forest',
+      judul: 'See them in the wild',
+      teks: 'Short clips of the Arfak forest’s residents — filmed by villagers and guides around Kwau.',
+      putar: 'Play video {judul}',
+      diYoutube: 'Watch on YouTube',
     },
     ajakan: {
       judul: 'Have you visited Kwau?',

@@ -11,6 +11,7 @@ import StarRating from '../../../components/common/StarRating';
 import Modal from '../../../components/common/Modal';
 import Ikon from '../../../components/common/Ikon';
 import KartuPaket from '../PaketWisata/KartuPaket';
+import GaleriVideo from './GaleriVideo';
 import { useLang } from '../../../i18n/LanguageContext';
 import { formatTanggalPendek, hariIniWIT } from '../../../utils/format';
 
@@ -205,6 +206,9 @@ export default function Beranda() {
           </Modal>
         </section>
       )}
+
+      {/* ===== VIDEO PENDEK (tampil hanya bila ada video aktif) ===== */}
+      <GaleriVideo />
 
       {/* ===== CERITA PENGUNJUNG ===== */}
       <section className="bg-white py-20 lg:py-28">

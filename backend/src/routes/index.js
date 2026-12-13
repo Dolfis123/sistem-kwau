@@ -6,6 +6,7 @@ router.use('/paket-wisata', require('./paketWisata.routes'));
 router.use('/reservasi', require('./reservasi.routes'));
 router.use('/galeri', require('./galeriUgc.routes'));
 router.use('/galeri-kampung', require('./galeriKampung.routes'));
+router.use('/video', require('./galeriVideo.routes'));
 router.use('/pertanian', require('./pertanian.routes'));
 router.use('/peta', require('./petaTitik.routes'));
 router.use('/tokoh', require('./tokohPemandu.routes'));

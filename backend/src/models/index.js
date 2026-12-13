@@ -21,6 +21,7 @@ const PengaturanSistem = require('./pengaturanSistem.model');
 const KontakPesan = require('./kontakPesan.model');
 const GaleriKampung = require('./galeriKampung.model');
 const Pertanian = require('./pertanian.model');
+const GaleriVideo = require('./galeriVideo.model');
 
 // admins 1:N ...
 Admin.hasMany(PaketWisata, { foreignKey: 'admin_id' });
@@ -69,5 +70,5 @@ module.exports = {
   Admin, PaketWisata, PaketFoto, PaketKetersediaan, Reservasi,
   Homestay, HomestayFoto, Satwa, BeritaKonservasi,
   GaleriUgc, GaleriUgcFoto, ModerasiLog,
-  PetaTitik, TokohPemandu, Faq, KontenStatis, PengaturanSistem, KontakPesan, GaleriKampung, Pertanian,
+  PetaTitik, TokohPemandu, Faq, KontenStatis, PengaturanSistem, KontakPesan, GaleriKampung, Pertanian, GaleriVideo,
 };

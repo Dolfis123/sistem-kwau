@@ -55,6 +55,14 @@ export const tokohApi = {
   remove: (id) => api.delete(`/tokoh/${id}`),
 };
 
+export const videoApi = {
+  list: () => api.get('/video'),
+  listAdmin: () => api.get('/video/admin/semua'),
+  create: (data) => api.post('/video', data),
+  update: (id, data) => api.put(`/video/${id}`, data),
+  remove: (id) => api.delete(`/video/${id}`),
+};
+
 export const galeriKampungApi = {
   list: () => api.get('/galeri-kampung'),
   create: (fd) => api.post('/galeri-kampung', fd),

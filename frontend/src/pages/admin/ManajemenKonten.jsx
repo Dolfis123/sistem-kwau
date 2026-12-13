@@ -1,7 +1,7 @@
 // Konten WISATA — dikelola role Admin Konten (Wisata)
 import { useState } from 'react';
 import useFetch from '../../hooks/useFetch';
-import { satwaApi, faqApi, homestayApi, galeriKampungApi } from '../../services/api';
+import { satwaApi, faqApi, homestayApi, galeriKampungApi, videoApi } from '../../services/api';
 import AdminCrud from '../../components/common/AdminCrud';
 import EditorStatis from '../../components/common/EditorStatis';
 import { BAGIAN_INGGRIS } from '../../constants/bahasaInggris';
@@ -10,6 +10,7 @@ const TAB = [
   ['satwa', 'Katalog Satwa'],
   ['homestay', 'Homestay'],
   ['galeri', 'Pesona Kwau (Beranda)'],
+  ['video', 'Video Pendek (Beranda)'],
   ['faq', 'FAQ'],
   ['statis', 'Halaman Wisata'],
 ];
@@ -23,6 +24,7 @@ export default function ManajemenKonten() {
   const faq = useFetch(() => faqApi.list(), []);
   const homestay = useFetch(() => homestayApi.list({ page: pageHomestay, limit: 10 }), [pageHomestay]);
   const galeri = useFetch(() => galeriKampungApi.list({ page: pageGaleri, limit: 10 }), [pageGaleri]);
+  const video = useFetch(() => videoApi.listAdmin(), []);
 
   return (
     <div>
@@ -101,6 +103,35 @@ export default function ManajemenKonten() {
             { name: 'foto', label: 'Foto', type: 'file', opsional: true, keterangan: 'Wajib saat menambah baru; kosongkan saat edit jika tidak ganti foto.' },
             BAGIAN_INGGRIS,
             { name: 'judul_en', label: 'Judul Foto (English)', opsional: true },
+          ]}
+        />
+      )}
+      {tab === 'video' && (
+        <AdminCrud judul="Video Pendek" api={videoApi} namaField="judul" pakaiFormData={false}
+          deskripsi="Video pendek dari YouTube kampung (mis. rekaman burung di habitat aslinya) yang tampil di Beranda. Upload dulu videonya ke YouTube (Shorts paling pas), lalu tempel tautannya di sini — tidak memakai ruang VPS."
+          data={video.data} loading={video.loading} refetch={video.refetch}
+          kolom={[
+            { label: 'Sampul', foto: true, render: (v) => `https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg` },
+            { label: 'Judul', kuat: true, render: (v) => v.judul },
+            { label: 'Bentuk', render: (v) => (v.format === 'shorts' ? 'Tegak (Shorts)' : 'Mendatar') },
+            { label: 'Urutan', render: (v) => v.urutan },
+            { label: 'Status', render: (v) => (v.status_aktif ? 'Tampil' : 'Disembunyikan') },
+            { label: 'English', render: (v) => (v.judul_en ? '✓ Ada' : '— Belum') },
+          ]}
+          fields={[
+            { name: 'judul', label: 'Judul Video', keterangan: 'Contoh: Burung Pintar menata taman bunganya' },
+            { name: 'url_youtube', label: 'Tautan YouTube', type: 'url',
+              keterangan: 'Di aplikasi YouTube: buka video → Bagikan → Salin link, lalu tempel di sini. Contoh: https://youtube.com/shorts/xxxxxxxxxxx atau https://youtu.be/xxxxxxxxxxx. Sampul diambil otomatis dari YouTube.' },
+            { name: 'format', label: 'Bentuk Video', type: 'select', opsional: true,
+              options: [{ value: 'shorts', label: 'Tegak (Shorts / Reels)' }, { value: 'video', label: 'Mendatar (video biasa)' }],
+              keterangan: 'Kosongkan agar dideteksi otomatis dari tautan. Pilih "Tegak" bila tautannya youtu.be tetapi videonya Shorts.' },
+            { name: 'deskripsi', label: 'Keterangan Singkat', type: 'textarea', rows: 2, opsional: true, keterangan: 'Mis. lokasi pos pengamatan, nama pemandu, waktu rekaman.' },
+            { name: 'urutan', label: 'Urutan Tampil', type: 'number', min: 0, default: 0, setengah: true },
+            { name: 'status_aktif', label: 'Status', type: 'select', default: 'true', setengah: true,
+              options: [{ value: 'true', label: 'Tampil di Beranda' }, { value: 'false', label: 'Disembunyikan' }] },
+            BAGIAN_INGGRIS,
+            { name: 'judul_en', label: 'Judul Video (English)', opsional: true, keterangan: 'Contoh: Vogelkop Bowerbird decorating its bower' },
+            { name: 'deskripsi_en', label: 'Keterangan Singkat (English)', type: 'textarea', rows: 2, opsional: true },
           ]}
         />
       )}
